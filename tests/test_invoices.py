@@ -21,6 +21,11 @@ class InvoiceTotalTest(unittest.TestCase):
         lines = [{"sku": "MAT-FM", "name": "Foam mat", "price": 30.00, "qty": 1}]
         self.assertEqual(invoice_total(lines), 32.69)
 
+    def test_zero_dollar_invoice(self):
+        free = [{"sku": "STKR-KR", "name": "Sticker", "price": 0.00, "qty": 1}]
+        self.assertEqual(invoice_total(free), 0.00)
+        self.assertEqual(invoice_total([]), 0.00)
+
 
 if __name__ == "__main__":
     unittest.main()
