@@ -16,6 +16,11 @@ class InvoiceTotalTest(unittest.TestCase):
         lines = [{"sku": "LAMP-HD", "name": "Headlamp", "price": 29.95, "qty": 1}]
         self.assertEqual(invoice_total(lines), 32.63)
 
+    def test_exact_half_cent_rounds_up(self):
+        # 30.00 * 1.0895 = 32.685 exactly.
+        lines = [{"sku": "MAT-FM", "name": "Foam mat", "price": 30.00, "qty": 1}]
+        self.assertEqual(invoice_total(lines), 32.69)
+
 
 if __name__ == "__main__":
     unittest.main()
